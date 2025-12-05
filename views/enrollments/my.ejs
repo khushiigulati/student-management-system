@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+          <h3 class="mb-0"><i class="bi bi-journal-check"></i> My Enrollments</h3>
+        </div>
+        <div class="card-body">
+          <% if (enrollments.length === 0) { %>
+            <div class="alert alert-info" role="alert">
+              You are not enrolled in any courses yet.
+            </div>
+            <a href="/enrollments/enroll" class="btn btn-info text-white">
+              <i class="bi bi-plus-circle"></i> Enroll in a Course
+            </a>
+          <% } else { %>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">Course Name</th>
+                    <th scope="col">Enrollment Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% enrollments.forEach(e => { %>
+                    <tr>
+                      <td><strong><%= e.course_name %></strong></td>
+                      <td><%= e.enrollment_date.toISOString().split('T')[0] %></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<div class="container mt-4">
+  <h2>Admin Dashboard</h2>
+  <div class="row text-center">
+    <div class="col"><h4>Students</h4><p><%= studentCount %></p></div>
+    <div class="col"><h4>Faculty</h4><p><%= facultyCount %></p></div>
+    <div class="col"><h4>Courses</h4><p><%= courseCount %></p></div>
+    <div class="col"><h4>Enrollments</h4><p><%= enrollmentCount %></p></div>
+  </div>
+
+  <hr>
+  <h4>Attendance Summary</h4>
+  <ul>
+    <% attendanceSummary.forEach(a => { %>
+      <li><%= a.status %>: <%= a.count %></li>
+    <% }) %>
+  </ul>
+
+  <h4>Grade Distribution</h4>
+  <ul>
+    <% gradeSummary.forEach(g => { %>
+      <li>Grade <%= g.grade %>: <%= g.count %></li>
+    <% }) %>
+  </ul>
+</div>
+<%- include('../partials/footer') %>

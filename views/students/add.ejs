@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0"><i class="bi bi-person-plus-fill"></i> Add New Student</h4>
+        </div>
+        <div class="card-body p-4">
+          <form method="POST" action="/students/add">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" name="name" id="name" class="form-control" placeholder="Enter student name" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="dob" class="form-label">Date of Birth</label>
+              <input type="date" name="dob" id="dob" class="form-control" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" name="email" id="email" class="form-control" placeholder="student@example.com" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="contact_number" class="form-label">Contact Number</label>
+              <input type="text" name="contact_number" id="contact_number" class="form-control" placeholder="+1 (555) 123-4567" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="address" class="form-label">Address</label>
+              <textarea name="address" id="address" class="form-control" rows="3" placeholder="Enter full address" required></textarea>
+            </div>
+            
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-circle"></i> Add Student
+              </button>
+              <a href="/students" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

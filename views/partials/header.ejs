@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+    }
+    
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    /* Modern Navbar Styling */
+    .navbar-custom {
+      background: var(--primary-gradient) !important;
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+      padding: 1rem 0;
+      backdrop-filter: blur(10px);
+    }
+    
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 2px;
+      color: white !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+    
+    .navbar-brand i {
+      font-size: 2rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      margin: 0 0.25rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+      color: white !important;
+    }
+    
+    .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white !important;
+    }
+    
+    .navbar-text {
+      color: white !important;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .navbar-text i {
+      font-size: 1.25rem;
+    }
+    
+    .btn-logout {
+      background: white;
+      color: var(--primary-color);
+      border: 2px solid white;
+      font-weight: 600;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .btn-logout:hover {
+      background: transparent;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .navbar-toggler {
+      border: 2px solid white;
+      padding: 0.5rem;
+    }
+    
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25);
+    }
+    
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    
+    main {
+      flex: 1;
+      padding-bottom: 2rem;
+    }
+    
+    /* Dropdown Menu Styling */
+    .dropdown-menu {
+      border: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border-radius: 10px;
+      margin-top: 0.5rem;
+    }
+    
+    .dropdown-item {
+      padding: 0.75rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .dropdown-item:hover {
+      background: var(--primary-gradient);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="/">
+      <i class="bi bi-mortarboard-fill"></i>
+      <span>SIS</span>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <% if (user && user.role === 'admin') { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/dashboard">
+              <i class="bi bi-speedometer2"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/students">
+              <i class="bi bi-people-fill"></i>
+              <span>Students</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/courses">
+              <i class="bi bi-book-fill"></i>
+              <span>Courses</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/enrollments/manage">
+              <i class="bi bi-clipboard-check-fill"></i>
+              <span>Enrollments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/attendance">
+              <i class="bi bi-calendar-check-fill"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/grades">
+              <i class="bi bi-award-fill"></i>
+              <span>Grades</span>
+            </a>
+          </li>
+        <% } else if (user && user.role === 'faculty') { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/faculty/dashboard">
+              <i class="bi bi-speedometer2"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/attendance/mark">
+              <i class="bi bi-calendar-check-fill"></i>
+              <span>Mark Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/attendance">
+              <i class="bi bi-calendar-week"></i>
+              <span>View Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/grades/assign">
+              <i class="bi bi-award-fill"></i>
+              <span>Assign Grades</span>
+            </a>
+          </li>
+        <% } else if (user && user.role === 'student') { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/student/dashboard">
+              <i class="bi bi-speedometer2"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/enrollments/enroll">
+              <i class="bi bi-clipboard-check-fill"></i>
+              <span>Enroll</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/grades/my">
+              <i class="bi bi-award-fill"></i>
+              <span>My Grades</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/attendance/my">
+              <i class="bi bi-calendar-check-fill"></i>
+              <span>My Attendance</span>
+            </a>
+          </li>
+        <% } %>
+      </ul>
+      
+      <% if (user) { %>
+        <div class="d-flex align-items-center gap-3">
+          <span class="navbar-text">
+            <i class="bi bi-person-circle"></i>
+            <span><%= user.name %></span>
+          </span>
+          <a class="btn btn-logout" href="/logout">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</nav>
+<main>

@@ -1,0 +1,106 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0"><i class="bi bi-clipboard-check"></i> Manage Student Enrollments</h3>
+    </div>
+    <div class="card-body p-4">
+      <% if (error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <i class="bi bi-exclamation-triangle"></i> <%= error %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% } %>
+      
+      <% if (success) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <i class="bi bi-check-circle"></i> <%= success %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% } %>
+
+      <!-- Enroll Student Form -->
+      <div class="card mb-4">
+        <div class="card-header bg-light">
+          <h5 class="mb-0">Enroll Student in Course</h5>
+        </div>
+        <div class="card-body">
+          <form method="POST" action="/enrollments/manage/enroll">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="student_id" class="form-label">Select Student</label>
+                <select name="student_id" id="student_id" class="form-select" required>
+                  <option value="">-- Choose a student --</option>
+                  <% students.forEach(s => { %>
+                    <option value="<%= s.id %>"><%= s.name %> (<%= s.email %>)</option>
+                  <% }) %>
+                </select>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="course_id" class="form-label">Select Course</label>
+                <select name="course_id" id="course_id" class="form-select" required>
+                  <option value="">-- Choose a course --</option>
+                  <% courses.forEach(c => { %>
+                    <option value="<%= c.course_id %>"><%= c.name %> (<%= c.code %>)</option>
+                  <% }) %>
+                </select>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i> Enroll Student
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Current Enrollments -->
+      <div class="card">
+        <div class="card-header bg-light">
+          <h5 class="mb-0">Current Enrollments</h5>
+        </div>
+        <div class="card-body">
+          <% if (enrollments.length === 0) { %>
+            <div class="alert alert-info" role="alert">
+              No enrollments found.
+            </div>
+          <% } else { %>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Enrollment Date</th>
+                    <th class="text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% enrollments.forEach(e => { %>
+                    <tr>
+                      <td><strong><%= e.student_name %></strong></td>
+                      <td><%= e.course_name %></td>
+                      <td><%= e.enrollment_date.toISOString().split('T')[0] %></td>
+                      <td class="text-center">
+                        <form method="POST" action="/enrollments/manage/unenroll/<%= e.enrollment_id %>" style="display: inline;">
+                          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Remove this enrollment?')">
+                            <i class="bi bi-trash"></i> Unenroll
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

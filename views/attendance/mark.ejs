@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+          <h4 class="mb-0"><i class="bi bi-calendar-check"></i> Mark Attendance</h4>
+        </div>
+        <div class="card-body p-4">
+          <% if (students.length === 0) { %>
+            <div class="alert alert-warning" role="alert">
+              No students enrolled in this course.
+            </div>
+            <a href="/attendance/selectCourse" class="btn btn-outline-secondary">Back to Course Selection</a>
+          <% } else { %>
+            <form method="POST" action="/attendance/mark">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="course_id" value="<%= course_id %>">
+              
+              <div class="mb-4">
+                <label for="date" class="form-label fw-bold">Attendance Date</label>
+                <input type="date" name="date" id="date" class="form-control form-control-lg" required>
+              </div>
+              
+              <div class="mb-4">
+                <h5 class="mb-3">Student Attendance</h5>
+                <% students.forEach(s => { %>
+                  <div class="card mb-3">
+                    <div class="card-body">
+                      <div class="row align-items-center">
+                        <div class="col-md-6">
+                          <label class="form-label fw-bold mb-0">
+                            <i class="bi bi-person"></i> <%= s.name %>
+                          </label>
+                        </div>
+                        <div class="col-md-6">
+                          <select name="status_<%= s.id %>" class="form-select">
+                            <option value="Present">✓ Present</option>
+                            <option value="Absent">✗ Absent</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% }) %>
+              </div>
+              
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg">
+                  <i class="bi bi-check-circle"></i> Submit Attendance
+                </button>
+                <a href="/attendance/selectCourse" class="btn btn-outline-secondary">Cancel</a>
+              </div>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

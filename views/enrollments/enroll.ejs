@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+          <h4 class="mb-0"><i class="bi bi-clipboard-check"></i> Enroll in Course</h4>
+        </div>
+        <div class="card-body p-4">
+          <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <i class="bi bi-exclamation-triangle"></i> <%= error %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          <% } %>
+          
+          <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <i class="bi bi-check-circle"></i> <%= success %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          <% } %>
+          
+          <% if (courses.length === 0) { %>
+            <div class="alert alert-warning" role="alert">
+              No courses available for enrollment at this time.
+            </div>
+          <% } else { %>
+            <form method="POST" action="/enrollments/enroll">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              
+              <div class="mb-4">
+                <label for="course_id" class="form-label">Select Course</label>
+                <select name="course_id" id="course_id" class="form-select form-select-lg" required>
+                  <option value="">-- Choose a course --</option>
+                  <% courses.forEach(c => { %>
+                    <option value="<%= c.course_id %>"><%= c.name %> (<%= c.code %>)</option>
+                  <% }) %>
+                </select>
+              </div>
+              
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-info btn-lg text-white">
+                  <i class="bi bi-check-circle"></i> Enroll Now
+                </button>
+                <a href="/enrollments/my" class="btn btn-outline-secondary">View My Enrollments</a>
+              </div>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

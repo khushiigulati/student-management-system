@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0"><i class="bi bi-award"></i> Assign Grades</h4>
+        </div>
+        <div class="card-body p-4">
+          <% if (students.length === 0) { %>
+            <div class="alert alert-warning" role="alert">
+              No students enrolled in this course.
+            </div>
+            <a href="/faculty/dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+          <% } else { %>
+            <form method="POST" action="/faculty/grades/<%= course_id %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              
+              <div class="mb-4">
+                <% students.forEach(s => { %>
+                  <div class="card mb-3">
+                    <div class="card-body">
+                      <div class="row align-items-center">
+                        <div class="col-md-6">
+                          <label class="form-label fw-bold mb-0">
+                            <i class="bi bi-person"></i> <%= s.name %>
+                          </label>
+                        </div>
+                        <div class="col-md-6">
+                          <input type="text" name="grade_<%= s.id %>" class="form-control" placeholder="Enter grade (e.g., A, B+, 85)" maxlength="5">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% }) %>
+              </div>
+              
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg">
+                  <i class="bi bi-check-circle"></i> Submit All Grades
+                </button>
+                <a href="/faculty/dashboard" class="btn btn-outline-secondary">Cancel</a>
+              </div>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>
